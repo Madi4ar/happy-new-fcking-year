@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>С Новым Годом! 🎄</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0a0e27 0%,
+          #1a1a2e 50%,
+          #16213e 100%
+        );
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+        color: #fff;
+      }
+
+      /* Снег */
+      .snowflake {
+        position: absolute;
+        top: -10px;
+        color: white;
+        font-size: 1em;
+        font-family: Arial;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        animation: fall linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Контейнер */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      /* Заголовок */
+      .header {
+        text-align: center;
+        padding: 40px 20px;
+        margin-bottom: 40px;
+        animation: fadeInDown 1s ease-out;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header h1 {
+        font-size: 3.5em;
+        background: linear-gradient(45deg, #ffd700, #ff6b6b, #4ecdc4, #ffd700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 3s ease-in-out infinite;
+        text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        margin-bottom: 20px;
+      }
+
+      @keyframes shimmer {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.3);
+        }
+      }
+
+      .header p {
+        font-size: 1.5em;
+        color: #ffd700;
+        margin-top: 10px;
+      }
+
+      /* Карточки с пожеланиями */
+      .wishes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .wish-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        border: 2px solid rgba(255, 215, 0, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .wish-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 215, 0, 0.1) 0%,
+          transparent 70%
+        );
+        animation: rotate 10s linear infinite;
+      }
+
+      @keyframes rotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .wish-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        border-color: #ffd700;
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+      }
+
+      .wish-card h3 {
+        font-size: 1.5em;
+        color: #ffd700;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .wish-card p {
+        font-size: 1.1em;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+        color: #f0f0f0;
+      }
+
+      /* Эмодзи украшения */
+      .emoji {
+        font-size: 2em;
+        display: inline-block;
+        animation: bounce 2s ease-in-out infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Футер */
+      .footer {
+        text-align: center;
+        padding: 40px 20px;
+        margin-top: 60px;
+        opacity: 0;
+        animation: fadeIn 1s ease-out 1s forwards;
+      }
+
+      .footer p {
+        font-size: 1.3em;
+        color: #ffd700;
+      }
+
+      /* Кнопка управления музыкой */
+      .music-control {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: rgba(255, 215, 0, 0.2);
+        border: 2px solid #ffd700;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+      }
+
+      .music-control:hover {
+        background: rgba(255, 215, 0, 0.4);
+        transform: scale(1.1);
+      }
+
+      .music-control svg {
+        width: 30px;
+        height: 30px;
+        fill: #ffd700;
+      }
+
+      /* Адаптивность */
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 2.5em;
+        }
+
+        .header p {
+          font-size: 1.2em;
+        }
+
+        .wishes-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .wish-card {
+          padding: 20px;
+        }
+
+        .wish-card h3 {
+          font-size: 1.3em;
+        }
+
+        .wish-card p {
+          font-size: 1em;
+        }
+
+        .music-control {
+          width: 50px;
+          height: 50px;
+          bottom: 20px;
+          right: 20px;
+        }
+
+        .music-control svg {
+          width: 25px;
+          height: 25px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header h1 {
+          font-size: 2em;
+        }
+
+        .header p {
+          font-size: 1em;
+        }
+
+        .container {
+          padding: 10px;
+        }
+
+        .wish-card {
+          padding: 15px;
+        }
+      }
+
+      /* Анимация появления карточек */
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(50px) scale(0.9);
+          filter: blur(10px);
+        }
+        50% {
+          opacity: 0.7;
+          transform: translateY(-5px) scale(1.02);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        0% {
+          opacity: 0;
+          transform: translateX(-50px) rotate(-5deg);
+          filter: blur(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) rotate(0deg);
+          filter: blur(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        0% {
+          opacity: 0;
+          transform: translateX(50px) rotate(5deg);
+          filter: blur(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) rotate(0deg);
+          filter: blur(0);
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+        }
+      }
+
+      /* Изначально карточки скрыты */
+      .wish-card {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+        /* Убрал blur из начального состояния - он будет только в анимации */
+      }
+
+      /* Класс для анимации появления */
+      .wish-card.animate {
+        animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        filter: blur(
+          0
+        ) !important; /* Гарантируем убирание blur после анимации */
+      }
+
+      /* Чередующиеся анимации для разнообразия */
+      .wish-card:nth-child(odd).animate {
+        animation: slideInLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+
+      .wish-card:nth-child(even).animate {
+        animation: slideInRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+
+      /* Эффект свечения после появления */
+      .wish-card.animate::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 20px;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 215, 0, 0.1),
+          transparent
+        );
+        animation: glow 2s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Снег будет добавлен через JavaScript -->
+
+    <div class="container">
+      <div class="header">
+        <h1>
+          <span class="emoji">🎄</span> С Новым Годом!
+          <span class="emoji">🎅</span>
+        </h1>
+        <p>
+          Дорогие коллеги! Пусть этот год принесёт вам счастье и успех!
+          <span class="emoji">✨</span>
+        </p>
+      </div>
+
+      <div class="wishes-grid">
+        <div class="wish-card">
+          <h3>🎯 Успехов в работе!</h3>
+          <p>
+            Пусть все проекты завершаются вовремя, а идеи находят своё
+            воплощение. Желаю вам профессионального роста и признания ваших
+            достижений!
+          </p>
+        </div>
+
+        <div class="wish-card">
+          <h3>💪 Здоровья и энергии!</h3>
+          <p>
+            Крепкого здоровья, бодрости духа и неиссякаемой энергии для новых
+            свершений. Пусть каждый день приносит радость и хорошее настроение!
+          </p>
+        </div>
+
+        <div class="wish-card">
+          <h3>🤝 Отличной команды!</h3>
+          <p>
+            Пусть наша команда становится ещё сплочённее, а совместная работа
+            приносит только положительные результаты и взаимное уважение!
+          </p>
+        </div>
+
+        <div class="wish-card">
+          <h3>💡 Творческих идей!</h3>
+          <p>
+            Желаю вам вдохновения, креативных решений и смелых экспериментов.
+            Пусть каждый день открывает новые возможности для развития!
+          </p>
+        </div>
+
+        <div class="wish-card">
+          <h3>🎁 Приятных сюрпризов!</h3>
+          <p>
+            Пусть новый год преподнесёт вам множество приятных сюрпризов,
+            неожиданных возможностей и радостных моментов!
+          </p>
+        </div>
+
+        <div class="wish-card">
+          <h3>🌟 Ярких достижений!</h3>
+          <p>
+            Желаю вам достигать новых высот, ставить амбициозные цели и с
+            лёгкостью их покорять. Пусть успех станет вашим постоянным
+            спутником!
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>
+          <span class="emoji">🎉</span> С наступающим Новым Годом!
+          <span class="emoji">🎊</span>
+        </p>
+        <p style="margin-top: 10px; font-size: 1em; color: #ccc">
+          Пусть все ваши мечты сбудутся!
+        </p>
+        <p
+          style="
+            margin-top: 30px;
+            font-size: 1.1em;
+            color: #ffd700;
+            font-weight: bold;
+          "
+        >
+          С уважением, отдел ОИТ
+        </p>
+      </div>
+    </div>
+
+    <!-- Кнопка управления музыкой -->
+    <div
+      class="music-control"
+      id="musicControl"
+      title="Включить/выключить музыку"
+    >
+      <svg viewBox="0 0 24 24">
+        <path
+          id="musicIcon"
+          d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+        />
+      </svg>
+    </div>
+
+    <!-- Аудио элемент -->
+    <audio id="newYearMusic" loop autoplay>
+      <source
+        src="Bobby_Helms_-_Jingle_Bell_Rock_(SkySound.cc).mp3"
+        type="audio/mpeg"
+      />
+      Ваш браузер не поддерживает аудио элемент.
+    </audio>
+
+    <script>
+      // Создание снега
+      function createSnowflake() {
+        const snowflake = document.createElement("div");
+        snowflake.className = "snowflake";
+        snowflake.innerHTML = "❄";
+        snowflake.style.left = Math.random() * 100 + "%";
+        snowflake.style.animationDuration = Math.random() * 3 + 2 + "s";
+        snowflake.style.opacity = Math.random();
+        snowflake.style.fontSize = Math.random() * 10 + 10 + "px";
+        document.body.appendChild(snowflake);
+
+        setTimeout(() => {
+          snowflake.remove();
+        }, 5000);
+      }
+
+      // Создаём снежинки каждые 100мс
+      setInterval(createSnowflake, 100);
+
+      // Управление музыкой
+      const audio = document.getElementById("newYearMusic");
+      const musicControl = document.getElementById("musicControl");
+      const musicIcon = document.getElementById("musicIcon");
+      let isPlaying = false;
+
+      // Устанавливаем громкость
+      audio.volume = 0.3;
+
+      // Попытка воспроизвести музыку при загрузке страницы
+      window.addEventListener("load", () => {
+        audio.play().catch((error) => {
+          console.log(
+            "Автовоспроизведение заблокировано. Нажмите на страницу для воспроизведения."
+          );
+        });
+      });
+
+      // Попытка воспроизвести при первом взаимодействии пользователя
+      let userInteracted = false;
+      const tryPlayOnInteraction = () => {
+        if (!userInteracted && !isPlaying) {
+          userInteracted = true;
+          audio.play().catch((error) => {
+            console.log("Не удалось воспроизвести музыку.");
+          });
+        }
+      };
+
+      // Пробуем воспроизвести при любом взаимодействии
+      document.addEventListener("click", tryPlayOnInteraction, { once: true });
+      document.addEventListener("touchstart", tryPlayOnInteraction, {
+        once: true,
+      });
+      document.addEventListener("keydown", tryPlayOnInteraction, {
+        once: true,
+      });
+
+      // Обработчик клика на кнопку управления музыкой
+      musicControl.addEventListener("click", () => {
+        if (isPlaying) {
+          audio.pause();
+          musicIcon.setAttribute(
+            "d",
+            "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+          );
+          isPlaying = false;
+        } else {
+          audio.play();
+          musicIcon.setAttribute("d", "M6 6h12v12H6z");
+          isPlaying = true;
+        }
+      });
+
+      // Отслеживание состояния воспроизведения
+      audio.addEventListener("play", () => {
+        isPlaying = true;
+        musicIcon.setAttribute("d", "M6 6h12v12H6z");
+      });
+
+      audio.addEventListener("pause", () => {
+        isPlaying = false;
+        musicIcon.setAttribute(
+          "d",
+          "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+        );
+      });
+
+      // Плавная анимация появления карточек при прокрутке
+      const cards = document.querySelectorAll(".wish-card");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              // Добавляем задержку для каждой карточки для эффекта каскада
+              setTimeout(() => {
+                entry.target.classList.add("animate");
+              }, index * 150); // Задержка 150мс между карточками
+
+              // Отключаем наблюдение после анимации для оптимизации
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.2, // Анимация начнётся когда 20% карточки видно
+          rootMargin: "0px 0px -50px 0px", // Начинаем анимацию немного раньше
+        }
+      );
+
+      // Наблюдаем за всеми карточками
+      cards.forEach((card) => {
+        observer.observe(card);
+      });
+
+      // Анимация для карточек, которые уже видны при загрузке
+      window.addEventListener("load", () => {
+        cards.forEach((card, index) => {
+          const rect = card.getBoundingClientRect();
+          const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+
+          if (isVisible) {
+            setTimeout(() => {
+              card.classList.add("animate");
+            }, index * 150);
+            observer.unobserve(card);
+          }
+        });
+
+        // Резервный механизм: убираем blur через 2 секунды, если анимация не сработала
+        setTimeout(() => {
+          cards.forEach((card) => {
+            if (!card.classList.contains("animate")) {
+              card.classList.add("animate");
+            }
+            // Гарантируем убирание blur
+            card.style.filter = "blur(0)";
+          });
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
